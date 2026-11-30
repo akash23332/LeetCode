@@ -8,17 +8,15 @@ class Solution {
             product*=nums[i];
             
         }
-        int[] sufix=new int[nums.length];
-        product=nums[nums.length-1];
-        sufix[nums.length-1]=1;
         
-        for(int i=sufix.length-2;i>=0;i--){
-            sufix[i]=product;
+        product=nums[nums.length-1];
+        
+        
+        for(int i=prefix.length-2;i>=0;i--){
+            prefix[i]*=product;
             product*=nums[i];
         }
-        for(int i=0;i<sufix.length;i++){
-            prefix[i]*=sufix[i];
-        }
+       
         return prefix;
 
 
