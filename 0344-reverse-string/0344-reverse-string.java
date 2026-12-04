@@ -1,24 +1,16 @@
 class Solution {
-    
-     
     public void reverseString(char[] s) {
-    
-        int n=s.length;
-        reverse(s,0,n-1);
+        rev(s,0,s.length-1);
         
-    
-
+        
         
     }
-    public void reverse(char[] s,int left,int right){
-    
-        if (left >= right) {
-            return;
-        }
-    char temp=s[left];
-    s[left]=s[right];
-    s[right]=temp;
-    reverse(s,left+1,right-1);
+    public void rev(char[] s,int i,int j){
+        if(i>=j) return;
+        char temp=s[i];
+        s[i]=s[j];
+        s[j]=temp;
+        rev(s,i+1,j-1);
 
     }
 }
