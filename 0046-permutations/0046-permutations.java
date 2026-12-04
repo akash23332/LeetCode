@@ -1,28 +1,23 @@
 class Solution {
+    List<List<Integer>> ans=new ArrayList<>();
+    List<Integer> a=new ArrayList<>();
     public List<List<Integer>> permute(int[] nums) {
-        List<List<Integer>> ans=new ArrayList<>();
-        List<Integer> a=new ArrayList<>();
-        int n=nums.length;
-        boolean[] check=new boolean[n];
-        per(nums,ans,a,check);
+        boolean[] checked=new boolean[nums.length];
+        helper(nums,checked);
         return ans;
-
-        
     }
-    public void  per(int[] nums,List<List<Integer>> ans,List<Integer> a,boolean[] check){
+    public void helper(int[] nums,boolean[] checked){
         if(a.size()==nums.length){
-            ArrayList<Integer> copy=new ArrayList<>(a);
-            ans.add(copy);
+            ans.add(new ArrayList<>(a));
         }
         for(int i=0;i<nums.length;i++){
-            if(!check[i]){
+            if(!checked[i]){
                 a.add(nums[i]);
-                check[i]=true;
-                per(nums,ans,a,check);
+                checked[i]=true;
+                helper(nums,checked);
                 a.remove(a.size()-1);
-                check[i]=false;
+                checked[i]=false;
             }
         }
     }
-
 }
