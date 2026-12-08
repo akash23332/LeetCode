@@ -237,6 +237,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0049-group-anagrams](https://github.com/akash23332/LeetCode/tree/master/0049-group-anagrams) |
 | [0051-n-queens](https://github.com/akash23332/LeetCode/tree/master/0051-n-queens) |
 | [0053-maximum-subarray](https://github.com/akash23332/LeetCode/tree/master/0053-maximum-subarray) |
+| [0054-spiral-matrix](https://github.com/akash23332/LeetCode/tree/master/0054-spiral-matrix) |
 | [0066-plus-one](https://github.com/akash23332/LeetCode/tree/master/0066-plus-one) |
 | [0074-search-a-2d-matrix](https://github.com/akash23332/LeetCode/tree/master/0074-search-a-2d-matrix) |
 | [0075-sort-colors](https://github.com/akash23332/LeetCode/tree/master/0075-sort-colors) |
@@ -632,6 +633,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Simulation
 |  |
 | ------- |
+| [0054-spiral-matrix](https://github.com/akash23332/LeetCode/tree/master/0054-spiral-matrix) |
 | [0682-baseball-game](https://github.com/akash23332/LeetCode/tree/master/0682-baseball-game) |
 | [2079-watering-plants](https://github.com/akash23332/LeetCode/tree/master/2079-watering-plants) |
 | [2558-take-gifts-from-the-richest-pile](https://github.com/akash23332/LeetCode/tree/master/2558-take-gifts-from-the-richest-pile) |
@@ -647,6 +649,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Matrix
 |  |
 | ------- |
+| [0054-spiral-matrix](https://github.com/akash23332/LeetCode/tree/master/0054-spiral-matrix) |
 | [0074-search-a-2d-matrix](https://github.com/akash23332/LeetCode/tree/master/0074-search-a-2d-matrix) |
 | [0079-word-search](https://github.com/akash23332/LeetCode/tree/master/0079-word-search) |
 | [0200-number-of-islands](https://github.com/akash23332/LeetCode/tree/master/0200-number-of-islands) |
