@@ -16,25 +16,23 @@
 class Solution {
     public TreeNode buildTree(int[] preorder, int[] inorder) {
         int n=preorder.length;
-        return Build(0,n-1,0,n-1,preorder,inorder);
-
+        return build(0,n-1,0,n-1,preorder,inorder);
         
     }
-    public TreeNode Build(int preLo,int preHi,int inLo,int inHi,int[] preorder,int[] inorder){
-        if(preLo>preHi) return null;
-        int val=preorder[preLo];
+    public TreeNode build(int prelo,int prehi,int inlo,int inhi,int[] preorder, int[] inorder){
+        if(prehi<prelo) return null;
+        int val=preorder[prelo];
         TreeNode root=new TreeNode(val);
         int r=0;
-        for(int i=inLo;i<=inHi;i++){
+        for(int i=inlo;i<=inhi;i++){
             if(inorder[i]==val){
                 r=i;
                 break;
-
             }
         }
-        int cnt=r-inLo;
-        root.left=Build(preLo+1,preLo+cnt,inLo,r-1,preorder,inorder);
-        root.right=Build(preLo+1+cnt,preHi,r+1,inHi,preorder,inorder);
+        int cnt=r-inlo;
+        root.left=build(prelo+1,prelo+cnt,inlo,r-1,preorder,inorder);
+        root.right=build(prelo+1+cnt,prehi,r+1,inhi,preorder,inorder);
         return root;
     }
 }
