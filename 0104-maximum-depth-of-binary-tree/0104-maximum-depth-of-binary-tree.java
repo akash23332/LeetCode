@@ -14,14 +14,9 @@
  * }
  */
 class Solution {
-    public int m(TreeNode root){
-        if(root ==null) return 0;
-        int left=m(root.left);
-        int right=m(root.right);
-        return 1+Math.max(left,right);
-    }
     public int maxDepth(TreeNode root) {
-        return m(root);
+        if(root==null) return 0;
+        return 1+Math.max(maxDepth(root.left),maxDepth(root.right));
 
         
     }
