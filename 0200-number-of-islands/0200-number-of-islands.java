@@ -1,51 +1,58 @@
 class Solution {
-     public static void bfs(int row,int col,boolean[][] visited,int n,int m,char[][] grid){
-            Queue<int[]> q=new LinkedList<>();
-            q.add(new int[]{row,col});
-            visited[row][col]=true;
-            while(q.size()>0){
-                int[] front=q.remove();
-                int r=front[0];
-                int c=front[1];
-              
-                    if(  c+1<m &&  grid[r][c+1]=='1' && !visited[r][c+1]){
-                        q.add(new int[]{r,c+1});
-                        visited[r][c+1]=true;
-                    }
-                     if(  c-1>=0 &&  grid[r][c-1]=='1' && !visited[r][c-1]){
-                        q.add(new int[]{r,c-1});
-                        visited[r][c-1]=true;
-                    }
-                    if(  r+1<n &&  grid[r+1][c]=='1' && !visited[r+1][c]){
-                        q.add(new int[]{r+1,c});
-                        visited[r+1][c]=true;
-                    }
-                    if(  r-1>=0 &&  grid[r-1][c]=='1' && !visited[r-1][c]){
-                        q.add(new int[]{r-1,c});
-                        visited[r-1][c]=true;
-                    }
-
-                    
-                
-            }
+    class pair{
+        int row;
+        int col;
+        pair(int row,int col){
+            this.row=row;
+            this.col=col;
         }
+    }
     public int numIslands(char[][] grid) {
-        int n=grid.length;
-        int m=grid[0].length;
-        boolean[][] visited=new boolean[n][m];
+        int m=grid.length;
+        int n=grid[0].length;
+        boolean[][] visit=new boolean[m][n];
         int count=0;
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(!visited[i][j] && grid[i][j]=='1'){
-                bfs(i,j,visited,n,m,grid);
-                count++;
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(visit[i][j]==false && grid[i][j]=='1'){
+                    bfs(i,j,visit,grid);
+                    count++;
+                }
             }
+        }
+        return count;
+    }
+    public void bfs(int  i,int j,boolean[][] visit,char[][] grid){
+        int m=grid.length;
+        int n=grid[0].length;
+        Queue<pair> q=new LinkedList<>();
+        q.add(new pair(i,j));
+        visit[i][j]=true;
+        while(!q.isEmpty()){
+            pair front=q.remove();
+            int row=front.row;
+            int col=front.col;
+            if(col+1<n && grid[row][col+1]=='1' && visit[row][col+1]==false){
+                q.add(new pair(row,col+1));
+                visit[row][col+1]=true;
 
             }
-            
+            if(col-1>=0 && grid[row][col-1]=='1' && visit[row][col-1]==false){
+                q.add(new pair(row,col-1));
+                visit[row][col-1]=true;
+
+            }
+            if(row+1<m && grid[row+1][col]=='1' && visit[row+1][col]==false){
+                q.add(new pair(row+1,col));
+                visit[row+1][col]=true;
+
+            }
+             if(row-1>=0 && grid[row-1][col]=='1' && visit[row-1][col]==false){
+                q.add(new pair(row-1,col));
+                visit[row-1][col]=true;
+
+            }
         }
-        
-       
-        return count;
+
     }
 }
