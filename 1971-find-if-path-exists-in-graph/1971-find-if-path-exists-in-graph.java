@@ -15,21 +15,21 @@ class Solution {
             adj.get(v).add(u);
         }
 
-        Queue<Integer> q=new LinkedList<>();
-        boolean[] visited=new boolean[n];
-        q.add(source);
-        visited[source]=true;
-        while(!q.isEmpty()){
-            int val=q.remove();
-            if(val==destination) return true;
-            for(int ele:adj.get(val)){
+       
+       boolean[] visited=new boolean[n];
+       
+       return dfs(source,destination,visited,adj);
+    
+    }
+    public boolean dfs(int node, int destination, boolean[] visited,ArrayList<ArrayList<Integer>> adj){
+        if(node == destination) return true;
+        visited[node]=true;
+        for(int ele:adj.get(node)){
             if(!visited[ele]){
-                visited[ele]=true;
-                q.add(ele);
-            }
+                if(dfs(ele,destination,visited,adj))
+                return true;
             }
         }
         return false;
-
     }
 }
